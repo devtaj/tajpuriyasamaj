@@ -1,0 +1,294 @@
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  @override
+  Widget build(BuildContext context) {
+   return Scaffold(
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            Stack(
+              clipBehavior: Clip.none,
+              children: [
+                ClipPath(
+                  clipper: HalfCircleClipper(),
+                  child: Container(
+                    height: 250,
+                    
+                    decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [const Color.fromARGB(255, 80, 31, 165), const Color.fromARGB(255, 93, 10, 107)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(16),
+      ),
+                  ),
+                ),
+        
+                // Icons Row
+                SafeArea(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        IconButton(
+                          icon: const Icon(Icons.notifications),
+                          color: Colors.white,
+                          onPressed: () {},
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.person),
+                          color: Colors.white,
+                          onPressed: () {},
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+        
+                // Positioned image below the curve
+                // Positioned(
+                //   bottom: 10,
+                //   left: 0,
+                //   right: 0,
+                //   child: Center(
+                //     child: Image.asset(
+                //       'lib/assets/logo.png', // Replace with your image path
+                //       height: 200,
+                //     ),
+                //   ),
+                // ),
+              ],
+            ),
+        
+            const SizedBox(height: 60), // Space for the image
+            Center(
+              child: Column(
+                
+                children: [
+                  
+                  Center(
+                    child: Text(
+                      'Welcome to',
+                      style: GoogleFonts.aclonica(
+                        fontSize: 25,
+                        color: Colors.blueAccent,
+                        
+                      ),
+                    ),
+                  ),
+                  Center(
+                    child: Text(
+                      'Rajbanshi Udhyog Byabasya',
+                      style: GoogleFonts.aclonica(
+                        fontSize: 25,
+                        color: Colors.blueAccent,
+                        
+                      ),
+                    ),
+                    
+                  ),
+                  Center(
+                    child: Text(
+                      'Bikash Samiti',
+                      style: GoogleFonts.aclonica(
+                        fontSize: 25,
+                        color: Colors.blueAccent,
+                        
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 15,),
+                  Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(12.0),
+                      child: Text(
+                        'RUBBS is a cultural platform dedicated to preserving and promoting the rich heritage of the Rajbanshi community. Explore traditional music, community events, and local festivals all in one place. Whether you\'re from the Rajbanshi community or simply want to learn more about its vibrant culture, RUBBS keeps you connected, informed, and inspired.',
+                        style: GoogleFonts.abel(
+                          fontSize: 18,
+                          color: Colors.black,
+                          
+                        ),
+                      ),
+                    ),
+                  ),
+                  Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(12.0),
+                      child: Text(
+                        'Join us in celebrating the Rajbanshi culture and stay updated with the latest news and events.',
+                        style: GoogleFonts.abel(
+                          fontSize: 18,
+                          color: Colors.black,
+                          
+                        ),
+                      ),
+                    ),
+                  ),
+                  Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(12.0),
+                      child: SizedBox(
+                        height: 200,
+                        width: double.infinity,
+                        child: Card(
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          elevation: 5,
+                          color: const Color.fromARGB(255, 7, 44, 61),
+                          child: Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Become a Member',
+                                  style: GoogleFonts.abel(
+                                    fontSize: 25,
+                                    color: Colors.white,
+                                    
+                                  ),
+                                ),
+                                Text(
+                                  'Membership Application Form',
+                                  style: GoogleFonts.aclonica(
+                                    fontSize: 25,
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold
+                                    
+                                  ),
+                                ),
+                                SizedBox(height: 10,),
+                                SizedBox(
+                                  width: 200,
+                                  child: ElevatedButton(onPressed: (){}, child: Text('Join Us',style: GoogleFonts.aBeeZee(color: Colors.black),))),
+                               
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  )
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+class HalfCircleClipper extends CustomClipper<Path> {
+  @override
+  Path getClip(Size size) {
+    final path = Path();
+    path.lineTo(0, size.height - 60);
+    path.quadraticBezierTo(
+      size.width / 2, size.height + 60,
+      size.width, size.height - 60,
+    );
+    path.lineTo(size.width, 0);
+    path.close();
+    return path;
+  }
+
+  @override
+  bool shouldReclip(CustomClipper<Path> oldClipper) => false;
+}
+
+//
+// This code is a Flutter widget that creates a home screen with a curved AppBar, a welcome message, and a membership application form.
+import 'package:flutter/material.dart';
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            SizedBox(
+  height: 150,
+  width: double.infinity,
+  child: Card(
+    elevation: 15,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(16),
+    ),
+    child: Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [Colors.deepPurple, const Color.fromARGB(255, 93, 10, 107)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+       mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.start,
+      
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(left: 8.0),
+            child: Text(
+              '🎉 Welcome to the Tajpuriya Samaj! 🎉',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 26,
+                fontWeight: FontWeight.w500,
+                color: Colors.white,
+                shadows: [
+                  Shadow(
+                    blurRadius: 10,
+                    color: Colors.black45,
+                    offset: Offset(2, 2),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(left: 55.0),
+            child: Text('Connecting Tajpuriya Hearts, Preserving Heritage.',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 16,
+                color: Colors.white70,
+                fontStyle: FontStyle.italic,
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
+  ),
+),
+
+            const SizedBox(height: 20),
+            
+          ],
+        ),
+      ),
+    );
+  }
+}

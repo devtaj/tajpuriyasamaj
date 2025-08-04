@@ -1,0 +1,105 @@
+final Client client = Client()
+    ..setEndpoint('https://fra.cloud.appwrite.io/v1')
+    ..setProject('687a0f830016cd73dbfd'); // Your Project ID
+
+  late final Databases database;
+  late final Storage storage;
+
+  List<Document> blogPosts = [];
+
+  @override
+  void initState() {
+    super.initState();
+    database = Databases(client);
+    storage = Storage(client);
+    _fetchBlogs();
+  }
+
+  Future<void> _fetchBlogs() async {
+    try {
+      final result = await database.listDocuments(
+        databaseId: '687a157d0017023da2e5', // Your Database ID
+        collectionId: '687a158b0002790c259d', // Your Collection ID
+        queries: [Query.orderDesc('createdAt')],
+      );
+      setState(() {
+        blogPosts = result.documents;
+      });
+    } catch (e) {
+      debugPrint('Blog fetch error: $e');
+    }
+  }
+
+SizedBox(
+            height: isTablet ? 250 : 200,
+            child: blogPosts.isEmpty
+                ? const Center(child: Text('No blogs found'))
+                : ListView.builder(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: blogPosts.length,
+                    itemBuilder: (context, index) {
+                      final blog = blogPosts[index];
+                      final title = blog.data['title'] ?? 'No Title';
+                      final desc = blog.data['description'] ?? '';
+                      final imgId = blog.data['imageId'] ?? '';
+
+                      return Container(
+                        width: isTablet ? 300 : 220,
+                        margin: const EdgeInsets.symmetric(horizontal: 10),
+                        child: Card(
+                          elevation: 5,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              ClipRRect(
+                                borderRadius: const BorderRadius.vertical(
+                                  top: Radius.circular(12),
+                                ),
+                                child: imgId.isNotEmpty
+                                    ? Image.network(
+                                        'https://fra.cloud.appwrite.io/v1/storage/buckets/687a1566003182065964/files/$imgId/view?project=687a0f830016cd73dbfd',
+                                        height: 120,
+                                        width: double.infinity,
+                                        fit: BoxFit.cover,
+                                      )
+                                    : Container(
+                                        height: 120,
+                                        width: double.infinity,
+                                        color: Colors.grey[300],
+                                        child: const Icon(Icons.image, size: 50),
+                                      ),
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: Text(
+                                  title,
+                                  style: GoogleFonts.poppins(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: isTablet ? 18 : 14,
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                                child: Text(
+                                  desc,
+                                  style: GoogleFonts.poppins(
+                                    fontSize: isTablet ? 14 : 12,
+                                    color: Colors.black54,
+                                  ),
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+          ),
