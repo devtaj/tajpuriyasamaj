@@ -85,6 +85,31 @@ class _ComputerEventScreenState extends State<ComputerEventScreen> {
     }
   }
 
+  Future<void> _updateLikeStatus(String documentId, bool isLike) async {
+    try {
+      final doc = documents.firstWhere((d) => d.$id == documentId);
+      final currentLikes = doc.data['likes'] ?? 0;
+      final currentDislikes = doc.data['dislikes'] ?? 0;
+
+      await database.updateDocument(
+        databaseId: databaseId,
+        collectionId: collectionId,
+        documentId: documentId,
+        data: {
+          'likes': isLike ? currentLikes + 1 : currentLikes,
+          'dislikes': !isLike ? currentDislikes + 1 : currentDislikes,
+        },
+      );
+      await _fetchEvents();
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Failed to update like status: $e')),
+        );
+      }
+    }
+  }
+
   void _showAddEventDialog() {
     setState(() {
       _pickedImageBytes = null;
@@ -145,6 +170,13 @@ class _ComputerEventScreenState extends State<ComputerEventScreen> {
                           fit: BoxFit.cover,
                         ),
                       ),
+                      Text('*Note: Please only post accurate, truthful, and meaningful blogs. Otherwise, they will be deleted by the admin.',
+                        style: GoogleFonts.poppins(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w500,
+                          color: Colors.blue,
+                        ),
+                      ),
                   ],
                 ),
               ),
@@ -189,6 +221,8 @@ class _ComputerEventScreenState extends State<ComputerEventScreen> {
                           'body': content,
                           'createdAt': DateTime.now().toIso8601String(),
                           'coverImageId': _uploadedImageId ?? '',
+                          'likes': 0,
+                          'dislikes': 0,
                         },
                       );
 
@@ -257,7 +291,7 @@ class _ComputerEventScreenState extends State<ComputerEventScreen> {
                             crossAxisCount: 2,
                             crossAxisSpacing: 10,
                             mainAxisSpacing: 10,
-                            childAspectRatio: MediaQuery.of(context).size.width / (2 * 600),
+                            childAspectRatio: MediaQuery.of(context).size.width / (2 * 650),
                           ),
                           itemCount: documents.length,
                           itemBuilder: (context, index) {
@@ -266,6 +300,8 @@ class _ComputerEventScreenState extends State<ComputerEventScreen> {
                             final title = doc.data['title'] as String? ?? 'No Title';
                             final body = doc.data['body'] as String? ?? 'No Content';
                             final createdAt = doc.data['createdAt'] as String?;
+                            final likes = doc.data['likes'] ?? 0;
+                            final dislikes = doc.data['dislikes'] ?? 0;
 
                             return Card(
                               elevation: 4,
@@ -289,7 +325,7 @@ class _ComputerEventScreenState extends State<ComputerEventScreen> {
                                         loadingBuilder: (context, child, loadingProgress) {
                                           if (loadingProgress == null) return child;
                                           return Container(
-                                            height: 180,
+                                            height: 280,
                                             color: Colors.grey[300],
                                             child: const Center(child: CircularProgressIndicator()),
                                           );
@@ -330,6 +366,24 @@ class _ComputerEventScreenState extends State<ComputerEventScreen> {
                                               color: Colors.black,
                                             ),
                                           ),
+                                          const SizedBox(height: 8),
+                                          Row(
+                                            children: [
+                                              IconButton(
+                                                icon: const Icon(Icons.thumb_up),
+                                                color: Colors.green,
+                                                onPressed: () => _updateLikeStatus(doc.$id, true),
+                                              ),
+                                              Text('$likes'),
+                                              const SizedBox(width: 8),
+                                              IconButton(
+                                                icon: const Icon(Icons.thumb_down),
+                                                color: Colors.red,
+                                                onPressed: () => _updateLikeStatus(doc.$id, false),
+                                              ),
+                                              Text('$dislikes'),
+                                            ],
+                                          ),
                                           const Spacer(),
                                           Text(
                                             createdAt != null
@@ -357,6 +411,18 @@ class _ComputerEventScreenState extends State<ComputerEventScreen> {
                                                             ),
                                                           const SizedBox(height: 10),
                                                           Text(body),
+                                                          const SizedBox(height: 10),
+                                                          Row(
+                                                            children: [
+                                                              Icon(Icons.thumb_up, color: Colors.green),
+                                                              const SizedBox(width: 4),
+                                                              Text('$likes'),
+                                                              const SizedBox(width: 16),
+                                                              Icon(Icons.thumb_down, color: Colors.red),
+                                                              const SizedBox(width: 4),
+                                                              Text('$dislikes'),
+                                                            ],
+                                                          ),
                                                         ],
                                                       ),
                                                     ),

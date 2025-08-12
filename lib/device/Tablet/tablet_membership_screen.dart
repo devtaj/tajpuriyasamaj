@@ -45,7 +45,11 @@ class _TabletMemberShipScreenState extends State<TabletMemberShipScreen> {
       'role': 'President',
     },
 
-    
+    {
+      'name': 'Renuka Tajpuriya',
+      'profileImage': 'lib/assets/images/renuka.jpeg',
+      'role': 'Vice President',
+    },
     {
       'name': 'Ram Tajpuriya',
       'profileImage': 'lib/assets/images/ramdai.jpg',

@@ -73,18 +73,31 @@ class _AboutMeScreenState extends State<AboutMeScreen> {
         'tiktok': 'https://www.tiktok.com/@sima_tajpuriya?lang=en',
       },
     ),
-    // Member(
-    //   name: 'Ram Tajpuriya',
-    //   title: 'Social Activist',
-    //   imagePath: 'lib/assets/images/ramdai.jpg',
-    //   description:
-    //       'Suman specializes in robust and scalable backend systems. He ensures everything runs smoothly under the hood with secure and optimized APIs.',
-    //   skills: ['Decision Making', 'Senior Arc Welder', 'Social Worker', ],
-    //   socialLinks: {
-    //     'github': 'https://github.com/sumanyadav',
-    //     'email': 'mailto:sumanyadav@example.com',
-    //   },
-    // ),
+    Member(
+      name: 'Renuka Tajpuriya',
+      title: 'Student',
+      imagePath: 'lib/assets/images/renuka.jpeg',
+      description:
+          'I am Renuka Tajpuriya, a student of B.Ed from Gaurigunj, Jhapa. I am passionate about learning and sharing knowledge with my community. My goal is to empower the younger generation of Tajpuriya people through education and cultural awareness.',
+      skills: ['Decision Making', 'Content Creation', 'Social Worker', ],
+      socialLinks: {
+        'github': 'https://github.com/sumanyadav',
+        'email': 'mailto:sumanyadav@example.com',
+      },
+    ),
+
+    Member(
+      name: 'Ram Tajpuriya',
+      title: 'Social Worker',
+      imagePath: 'lib/assets/images/ramdai.jpg',
+      description:
+          'Renuka specializes in robust and scalable backend systems. He ensures everything runs smoothly under the hood with secure and optimized APIs.',
+      skills: ['Decision Making', 'Senior Arc Welder', 'Social Worker', ],
+      socialLinks: {
+        'github': 'https://github.com/sumanyadav',
+        'email': 'mailto:sumanyadav@example.com',
+      },
+    ),
   ];
 
   void _launchUrl(String url) async {

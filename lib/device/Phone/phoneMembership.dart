@@ -44,6 +44,21 @@ class _PhonetMemberShipScreenState extends State<PhonetMemberShipScreen> {
       'profileImage': 'lib/assets/images/sima.jpg',
       'role': 'President',
     },
+    {
+      'name': 'Renuka Tajpuriya',
+      'profileImage': 'lib/assets/images/renuka.jpeg',
+      'role': 'Vice President',
+    },
+    {
+      'name': 'Ram Tajpuriya',
+      'profileImage': 'lib/assets/images/ramdai.jpg',
+      'role': 'Advisor',
+    },
+    {
+      'name': 'Dev Tajpuriya',
+      'profileImage': 'lib/assets/images/devtajpuriya.jpg',
+      'role': 'IT Head',
+    },
 
     // {
     //   'name': '.............. Tajpuriya',
@@ -75,16 +90,7 @@ class _PhonetMemberShipScreenState extends State<PhonetMemberShipScreen> {
     //   'profileImage': 'lib/assets/images/placeholderimage.jpg',
     //   'role': 'Member',
     // },
-    {
-      'name': 'Ram Tajpuriya',
-      'profileImage': 'lib/assets/images/ramdai.jpg',
-      'role': 'Advisor',
-    },
-     {
-      'name': 'Dev Tajpuriya',
-      'profileImage': 'lib/assets/images/devtajpuriya.jpg',
-      'role': 'IT Head',
-    },
+   
     
   ];
 

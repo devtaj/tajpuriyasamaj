@@ -11,8 +11,9 @@ class AppRoutes {
   static const home = '/home';
   static const termsOfUse = '/termsOfUse';
   static const disclaimer = '/disclaimer';
-  static const aboutMeScreen = '/aboutMeScreen';
+  static const aboutMeScreen = '/ourteam';
  
+
 
 
   static final routes = <String, WidgetBuilder>{
@@ -20,7 +21,6 @@ class AppRoutes {
     termsOfUse: (_) => const TermsOfUseScreen(),
     disclaimer: (_) => const DisclaimerScreen(),
     aboutMeScreen: (_) => const AboutMeScreen(),
-
-    
   };
+  
 }
